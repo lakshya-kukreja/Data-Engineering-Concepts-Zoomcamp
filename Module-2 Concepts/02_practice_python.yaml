@@ -1,0 +1,33 @@
+id: 02_python
+namespace: zoomcamp
+
+tasks:
+  - id: collect_stats
+    type: io.kestra.plugin.scripts.python.Script
+    taskRunner:
+      type: io.kestra.plugin.scripts.runner.docker.Docker
+    containerImage: python:slim
+    dependencies:
+      - kestra
+      - requests
+    script: |
+      from kestra import Kestra
+      import requests
+      def get_docker_image_downloads(image_name: str = "kestra/Kestra"):
+        url= f"http://hub.docker.com/v2/repositories/{image_name}/"
+        try:
+          response = requests.get(url)
+          data = response.json()
+          downloads = data.get('pull_count', 'Not Available')
+          return downloads
+        except Exception as e:
+          print(f"DEBUG: API Call failed because: {e}")
+          return 0
+      downloads = get_docker_image_downloads()
+      outputs={
+        'downloads': downloads
+      }
+      Kestra.outputs(outputs)
+      Kestra.counter('docker.downloads', downloads)
+
+      

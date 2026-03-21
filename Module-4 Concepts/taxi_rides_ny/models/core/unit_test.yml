@@ -1,0 +1,11 @@
+unit_tests:
+  - name: test_boro_replacement_logic
+    description: "Tests that the word 'Boro' is correctly replaced with 'Green' in the service_zone column."
+    model: dim_zones
+    given: 
+      - input: ref('taxi_zone_lookup')
+        rows: 
+          - {locationid: 1, borough: 'Queens', zone: 'Astoria', service_zone: 'Boro'}
+    expect:
+      rows: 
+          - {locationid: 1, borough: 'Queens', zone: 'Astoria', service_zone: 'Green'}

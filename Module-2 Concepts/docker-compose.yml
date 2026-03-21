@@ -91,6 +91,12 @@ services:
               api-key: ${KESTRA_AI_COPILOT_GEMINI_API_KEY}
               model-name: gemini-2.5-flash
       KESTRA_AI_COPILOT_GEMINI_API_KEY: ${KESTRA_AI_COPILOT_GEMINI_API_KEY}
+
+      # This tells Kestra to create global variables
+      KESTRA_VARIABLES_GCP_PROJECT_ID: "de-zoomcamp-2-485306"
+      KESTRA_VARIABLES_GCP_BUCKET_NAME: "your-actual-bucket-name"
+      KESTRA_VARIABLES_GCP_DATASET: "trips_data_all"
+      KESTRA_VARIABLES_GCP_LOCATION: "asia-south1"
     ports:
       - "8082:8080"
       - "8081:8081"

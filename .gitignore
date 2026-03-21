@@ -42,3 +42,14 @@ Thumbs.db
 *.lock
 *.toml
 *.python-version
+
+#update after module-4
+# --- dbt Specific Exclusions ---
+target/
+dbt_packages/
+logs/
+
+# --- The Seed Exception ---
+# We want to ignore massive raw CSVs, but KEEP the small dictionary seeds
+!seeds/*.csv
+!*/seeds/*.csv

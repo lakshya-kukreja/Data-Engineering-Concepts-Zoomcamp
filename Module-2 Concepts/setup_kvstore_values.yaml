@@ -1,0 +1,31 @@
+id: setup_kv_pairs
+namespace: zoomcamp
+description: Run this once to set up the required KV pairs for the taxi flows.
+
+tasks:
+  - id: set_gcp_project
+    type: io.kestra.plugin.core.kv.Set
+    key: "GCP_PROJECT_ID"
+    value: "your-project-id-here" # <--- Replace with your GCP Project ID
+
+  - id: set_gcp_bucket
+    type: io.kestra.plugin.core.kv.Set
+    key: "GCP_BUCKET_NAME"
+    value: "your-bucket-name-here" # <--- Replace with your GCS Bucket Name
+
+  - id: set_gcp_dataset
+    type: io.kestra.plugin.core.kv.Set
+    key: "GCP_DATASET"
+    value: "trips_data_all" # <--- Replace with your BigQuery Dataset name
+
+  - id: set_gcp_location
+    type: io.kestra.plugin.core.kv.Set
+    key: "gcp_location"
+    value: "US" # <--- Replace with your region (e.g., US, EU, asia-south1)
+
+  - id: log_completion
+    type: io.kestra.plugin.core.log.Log
+    message: "KV Store updated successfully for namespace {{ flow.namespace }}"
+
+
+    

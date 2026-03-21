@@ -1,0 +1,10 @@
+services:
+  kestra:
+    image: kestra/kestra:latest-full
+    # ... other settings ...
+    environment:
+      # This tells Kestra to create global variables
+      KESTRA_VARIABLES_GCP_PROJECT_ID: "de-zoomcamp-2-485306"
+      KESTRA_VARIABLES_GCP_BUCKET_NAME: "your-actual-bucket-name"
+      KESTRA_VARIABLES_GCP_DATASET: "trips_data_all"
+      KESTRA_VARIABLES_GCP_LOCATION: "asia-south1"

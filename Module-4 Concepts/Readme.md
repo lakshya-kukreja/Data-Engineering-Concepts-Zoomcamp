@@ -1218,3 +1218,6 @@ The Reveal
 If everything is connected perfectly, Looker Studio will send a query back to your BigQuery database, and you should instantly see a beautiful pie chart split perfectly between your Green and Yellow taxi fleets, showing exactly how many rides each fleet completed!
 
 ![data_visualization](./mod-4.1/13.png)
+
+## Summary
+![Sumamry](./mod-4.1/14.png)

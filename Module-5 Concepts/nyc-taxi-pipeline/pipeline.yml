@@ -1,0 +1,7 @@
+name: nyc-taxi-pipeline
+schedule: "@daily"
+catchup: false
+
+default_connections:
+    duckdb: data_warehouse
+    google_cloud_platform: data_warehouse

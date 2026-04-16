@@ -68,3 +68,7 @@ logs/runs
 # Ignore local databases and Terraform binaries
 *.duckdb
 .terraform/
+
+
+# Flink/Java Connectors
+*.jar

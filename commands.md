@@ -29,3 +29,18 @@
 * **wget**
   * A command-line utility used to download files from the internet via HTTP, HTTPS, and FTP protocols.
 </details>
+
+```Bash
+export JAVA_HOME=$(dirname $(dirname $(readlink -f $(which java))))
+```
+<details>
+
+| Term | Purpose |
+| :--- | :--- |
+| **`export`** | Makes the variable available to child processes (other programs). Without it, only the current shell session knows the variable. |
+| **`$( ... )`** | **Command Substitution**: Tells the shell to execute the command inside the parentheses and use its output as the value. |
+| **`which java`** | Locates the `java` executable in the system path (usually returns a symlink like `/usr/bin/java`). |
+| **`readlink -f`** | Follows symbolic links to the absolute source. This ensures you get the **actual** install path, not just a shortcut. |
+| **`dirname`** | Removes the last level of a path. Running this **twice** moves from the executable (`/bin/java`) up to the root installation folder. |
+
+</details>
